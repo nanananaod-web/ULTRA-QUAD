@@ -1,47 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
+/*
+  ULTRA QUAD MARRAKECH — "Desert Expedition" design system.
+  Warm cinematic near-black base, bone/sand text, single Marrakech clay accent.
+*/
+@theme {
+  --color-paper: #12100b;      /* warm near-black base */
+  --color-panel: #1b1610;      /* raised warm charcoal */
+  --color-panel-2: #241d15;    /* card / hover */
+  --color-ink: #f0e9db;        /* bone / sand text */
+  --color-muted: #a89a85;      /* warm gray secondary text */
+  --color-line: #3a3025;       /* hairline borders */
+  --color-clay: #d9531e;       /* Marrakech clay accent */
+  --color-clay-soft: #e88a4f;  /* lighter accent for hovers */
+  --color-sand: #e7d7bb;       /* warm highlight */
+
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --radius: 2px;
+}
+
 @layer base {
+  html {
+    background-color: var(--color-paper);
+    scroll-behavior: smooth;
+  }
   body {
-    font-family: 'Plus Jakarta Sans', 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #FFFFFF;
-    color: #111111;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
-
-  .font-serif {
-    font-family: 'Playfair Display', Georgia, serif;
+  ::selection {
+    background-color: var(--color-clay);
+    color: var(--color-ink);
   }
-
-  .font-sans {
-    font-family: 'Plus Jakarta Sans', 'Open Sans', sans-serif;
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 2px;
   }
 }
 
-/* Artistic Flair theme tokens */
-.bg-studio-white {
-  background-color: #FFFFFF;
+@layer utilities {
+  .display-caps {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+  }
+  .eyebrow {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-weight: 500;
+    font-size: 0.72rem;
+  }
+  .grain {
+    background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }
 
-.bg-studio-light {
-  background-color: #F7F7F7;
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-.bg-studio-dark {
-  background-color: #111111;
-}
-
-.text-studio-black {
-  color: #111111;
-}
-
-.text-studio-muted {
-  color: #666666;
-}
-
-.border-studio-fine {
-  border-color: #E5E7EB;
-}
-
-.border-studio-dark {
-  border-color: #111111;
-}
+.animate-fade-up { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
