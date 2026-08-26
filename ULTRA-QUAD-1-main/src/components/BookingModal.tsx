@@ -46,7 +46,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
-      <div className="relative w-full max-w-lg bg-[#FFFFFF] text-[#111111] border border-neutral-300 p-6 sm:p-10 shadow-2xl">
+      <div className="reservation-card relative w-full max-w-2xl bg-[var(--white)] text-[var(--ink)] border border-[var(--line)] p-6 sm:p-10 shadow-2xl">
         {/* Close Button */}
         <button
           onClick={onClose}
