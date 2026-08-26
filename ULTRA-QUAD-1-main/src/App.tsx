@@ -1,76 +1,40 @@
-import React, { useState } from 'react';
-import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { InfoBanner } from './components/InfoBanner';
-import { QuadSection } from './components/QuadSection';
-import { BuggySection } from './components/BuggySection';
-import { CamelSection } from './components/CamelSection';
-import { BalloonSection } from './components/BalloonSection';
-import { GallerySection } from './components/GallerySection';
-import { FooterSection } from './components/FooterSection';
-import { BookingModal } from './components/BookingModal';
-import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { PackageOffer } from './types';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { ArrowDown, ArrowLeft, ArrowRight, CalendarDays, Check, ChevronDown, Instagram, Mail, Menu, MessageCircle, Minus, Phone, Plus, X } from 'lucide-react';
+import { EMAIL_ADDRESS, EXPERIENCES, getExperience, LOCATION_TEXT, PHONE_CALL_URL, PHONE_NUMBER, SOCIAL_LINKS, WHATSAPP_RAW_NUMBER } from './data';
+import { Experience, Offer, Reservation } from './types';
 
-export default function App() {
-  const [bookingModalOpen, setBookingModalOpen] = useState(false);
-  const [selectedOffer, setSelectedOffer] = useState<PackageOffer | null>(null);
+type Route = { page: string; slug?: string };
+const parseRoute = (): Route => { const parts = window.location.pathname.split('/').filter(Boolean); return parts[0] === 'experiences' && parts[1] ? { page: 'experience', slug: parts[1] } : { page: parts[0] || 'home' }; };
+const navigate = (path: string) => { window.history.pushState({}, '', path); window.dispatchEvent(new PopStateEvent('popstate')); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
-  const handleOpenBooking = (offer?: PackageOffer) => {
-    if (offer) {
-      setSelectedOffer(offer);
-    } else {
-      setSelectedOffer(null);
-    }
-    setBookingModalOpen(true);
-  };
-
-  const handleCloseBooking = () => {
-    setBookingModalOpen(false);
-    setSelectedOffer(null);
-  };
-
-  return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#111111] selection:bg-[#111111] selection:text-white font-sans">
-      {/* Navigation Header */}
-      <Header onOpenBooking={() => handleOpenBooking()} />
-
-      {/* Main Single Long-Scrolling Landing Page */}
-      <main className="w-full">
-        {/* 1. HERO SECTION */}
-        <HeroSection />
-
-        {/* 2. THREE-PILLAR INFO BANNER */}
-        <InfoBanner />
-
-        {/* 3. QUAD MARRAKECH SECTION */}
-        <QuadSection onBookOffer={(offer) => handleOpenBooking(offer)} />
-
-        {/* 4. BUGGY MARRAKECH SECTION */}
-        <BuggySection onBookOffer={(offer) => handleOpenBooking(offer)} />
-
-        {/* 5. CAMEL MARRAKECH SECTION */}
-        <CamelSection onBookOffer={(offer) => handleOpenBooking(offer)} />
-
-        {/* 6. HOT AIR BALLOON SECTION */}
-        <BalloonSection onBookOffer={(offer) => handleOpenBooking(offer)} />
-
-        {/* 7. GALLERY & DESERT EXPEDITIONS */}
-        <GallerySection />
-
-        {/* 8. FOOTER & SOCIAL CONNECT */}
-        <FooterSection />
-      </main>
-
-      {/* Booking Modal */}
-      <BookingModal
-        isOpen={bookingModalOpen}
-        onClose={handleCloseBooking}
-        selectedOffer={selectedOffer}
-      />
-
-      {/* Floating WhatsApp Action */}
-      <FloatingWhatsApp />
-    </div>
-  );
+function Header({ onBook }: { onBook: () => void }) {
+  const [open, setOpen] = useState(false); const [locale, setLocale] = useState('EN');
+  const links = [['EXPERIENCES', '/experiences'], ['OFFERS', '/offers'], ['DETAILS', '/details'], ['CONTACT', '/contact']];
+  return <header className="site-header"><button className="brand" onClick={() => navigate('/')} aria-label="Ultra Quad home"><span>ULTRA</span><strong>QUAD</strong><small>MARRAKECH / MOROCCO</small></button><nav className={open ? 'nav-open' : ''}>{links.map(([label, path]) => <button key={path} onClick={() => { navigate(path); setOpen(false); }}>{label}</button>)}<div className="locale">{['EN', 'FR', 'AR'].map((item) => <button className={locale === item ? 'active' : ''} key={item} onClick={() => setLocale(item)}>{item}</button>)}</div><button className="nav-book" onClick={() => { onBook(); setOpen(false); }}>BOOK A RIDE <ArrowRight size={15}/></button></nav><button className="menu-button" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X/> : <Menu/>}</button></header>;
 }
+
+function Hero({ onBook }: { onBook: () => void }) { return <section className="hero"><img src="/images/hero-quad.png" alt="Quad rider crossing the Marrakech desert"/><div className="hero-shade"/><div className="hero-copy"><p className="kicker">MARRAKECH / AGAFAY / PALMERAIE</p><h1>Beyond<br/><em>the red city.</em></h1><p className="hero-text">Off-road days, desert mornings, and the kind of Marrakech you only find when you leave the road.</p><div className="hero-actions"><button className="button button-light" onClick={() => navigate('/experiences')}>EXPLORE EXPERIENCES <ArrowDown size={16}/></button><button className="text-button" onClick={onBook}>BOOK DIRECT <ArrowRight size={16}/></button></div></div><div className="hero-index"><span>01</span><div/><span>04</span></div><div className="hero-note">PRIVATE GUIDES<br/>LOCAL ROUTES</div></section>; }
+
+function SectionIntro({ eyebrow, title, text, action }: { eyebrow: string; title: string; text?: string; action?: React.ReactNode }) { return <div className="section-intro"><div><p className="kicker">{eyebrow}</p><h2>{title}</h2></div>{text && <p className="intro-text">{text}</p>}{action}</div>; }
+
+function ExperienceCard({ experience }: { experience: Experience }) { return <button className="experience-card" onClick={() => navigate(`/experiences/${experience.slug}`)}><img src={experience.hero} alt={experience.title}/><div className="card-overlay"/><div className="card-copy"><span>{experience.eyebrow}</span><h3>{experience.shortTitle}</h3><p>{experience.description}</p><i><ArrowUpRightIcon/></i></div></button>; }
+function ArrowUpRightIcon() { return <ArrowRight size={18} className="arrow-diagonal"/>; }
+
+function Offers({ onBook, featured = false }: { onBook: (reservation: Reservation) => void; featured?: boolean }) { const list = featured ? EXPERIENCES.slice(0, 4) : EXPERIENCES; return <section className="offers-section" id="offers"><SectionIntro eyebrow="THE GOOD PART" title="Choose your kind of dust." text="Every ride is guided, unhurried, and built around the landscape—not a timetable."/><div className="offer-list">{list.flatMap((experience) => experience.offers.map((offer) => <OfferRow key={offer.id} experience={experience} offer={offer} onBook={onBook}/>))}</div></section>; }
+function OfferRow({ experience, offer, onBook }: { experience: Experience; offer: Offer; onBook: (r: Reservation) => void }) { return <article className="offer-row"><img src={offer.image} alt=""/><div className="offer-info"><p className="kicker">{experience.shortTitle} / {experience.location}</p><h3>{offer.title}</h3><p>{offer.includes.join('  ·  ')}</p></div><div className="offer-price"><strong>{offer.price}€</strong><span>{offer.unit}</span></div><button className="circle-button" onClick={() => onBook({ experience, offer })} aria-label={`Book ${offer.title}`}><ArrowRight/></button></article>; }
+
+function Gallery({ experience }: { experience?: Experience }) { const images = experience?.gallery || EXPERIENCES[0].gallery; const [selected, setSelected] = useState<number | null>(null); const move = (delta: number) => setSelected((value) => value === null ? 0 : (value + delta + images.length) % images.length); useEffect(() => { const key = (event: KeyboardEvent) => { if (selected !== null && event.key === 'Escape') setSelected(null); if (selected !== null && event.key === 'ArrowRight') move(1); if (selected !== null && event.key === 'ArrowLeft') move(-1); }; window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key); }); return <><div className="gallery-grid">{images.map((src, index) => <button className={`gallery-tile tile-${index}`} key={src} onClick={() => setSelected(index)}><img src={src} alt={`${experience?.shortTitle || 'Marrakech'} gallery ${index + 1}`} /></button>)}</div>{selected !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Image gallery" onClick={() => setSelected(null)}><button className="lightbox-close" onClick={() => setSelected(null)}><X/></button><button className="lightbox-nav prev" onClick={(e) => { e.stopPropagation(); move(-1); }}><ArrowLeft/></button><img src={images[selected]} alt="Selected adventure" onClick={(e) => e.stopPropagation()}/><button className="lightbox-nav next" onClick={(e) => { e.stopPropagation(); move(1); }}><ArrowRight/></button></div>}</>; }
+
+function ReservationModal({ reservation, close }: { reservation: Reservation | null; close: () => void }) { const [people, setPeople] = useState(2); const [date, setDate] = useState(''); const [name, setName] = useState(''); const [phone, setPhone] = useState(''); const [note, setNote] = useState(''); const total = people * reservation!.offer.price; const submit = (event: FormEvent) => { event.preventDefault(); const message = `Bonjour Ultra Quad, je souhaite réserver : ${reservation!.offer.title}. Date : ${date || 'à confirmer'}. Participants : ${people}. Nom : ${name}. WhatsApp : ${phone}. ${note ? `Note : ${note}` : ''}`; window.open(`https://wa.me/${WHATSAPP_RAW_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer'); }; return reservation ? <div className="modal-backdrop" onClick={close}><div className="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-title" onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={close} aria-label="Close booking"><X/></button><div className="modal-head"><p className="kicker">RESERVE YOUR ESCAPE</p><h2 id="booking-title">{reservation.experience.shortTitle}</h2><p>{reservation.offer.title}</p></div><form onSubmit={submit}><label>Date<input type="date" value={date} onChange={(e) => setDate(e.target.value)} required/></label><label>Participants<div className="stepper"><button type="button" onClick={() => setPeople(Math.max(1, people - 1))}><Minus/></button><strong>{people}</strong><button type="button" onClick={() => setPeople(Math.min(20, people + 1))}><Plus/></button></div></label><label>Your name<input value={name} onChange={(e) => setName(e.target.value)} required placeholder="First and last name"/></label><label>WhatsApp number<input value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="+33 ..."/></label><label>Hotel or note<textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional" rows={2}/></label><div className="total"><span>Estimated total</span><strong>{total}€</strong></div><button className="button button-dark" type="submit">CONTINUE ON WHATSAPP <MessageCircle size={17}/></button></form></div></div> : null; }
+
+function Footer({ onBook }: { onBook: () => void }) { return <footer><div className="footer-call"><p className="kicker">THE DESERT IS CLOSER THAN YOU THINK</p><h2>Let&apos;s make a day<br/><em>of it.</em></h2><button className="button button-light" onClick={onBook}>START PLANNING <ArrowRight size={16}/></button></div><div className="footer-bottom"><div><strong>ULTRA QUAD</strong><p>{LOCATION_TEXT}</p></div><div className="footer-links"><a href={PHONE_CALL_URL}><Phone size={15}/> {PHONE_NUMBER}</a><a href={`mailto:${EMAIL_ADDRESS}`}><Mail size={15}/> {EMAIL_ADDRESS}</a></div><div className="socials"><a href={SOCIAL_LINKS.instagram} aria-label="Instagram"><Instagram/></a><a href={SOCIAL_LINKS.whatsapp} aria-label="WhatsApp"><MessageCircle/></a></div></div></footer>; }
+
+function Home({ onBook }: { onBook: (r?: Reservation) => void }) { return <><Hero onBook={() => onBook()}/><main><section className="manifesto"><p className="kicker">WHY ULTRA QUAD</p><h2>Not a tour.<br/><em>A way in.</em></h2><p>We know the tracks behind Marrakech. The tea stops with the best light. The quiet corners of Agafay. Come for the ride, stay for the feeling of having found somewhere.</p></section><section className="experiences"><SectionIntro eyebrow="SIX WAYS OUT" title="Pick a direction." text="From the palm groves to the Atlas horizon, your Marrakech starts here."/><div className="experience-grid">{EXPERIENCES.map((experience) => <ExperienceCard key={experience.slug} experience={experience}/>)}</div></section><Offers onBook={onBook} featured/><section className="landscape"><img src="/images/gallery-2.jpg" alt="Sunset over the Agafay desert"/><div><p className="kicker">THE LANDSCAPE</p><h2>Ochre earth.<br/><em>Infinite sky.</em></h2><p>One hour from the medina, the city falls away. What remains is stone, light, and the particular quiet of the Moroccan horizon.</p><button className="text-button" onClick={() => navigate('/details')}>THE PRACTICALS <ArrowRight size={16}/></button></div></section><section className="home-gallery"><SectionIntro eyebrow="FIELD NOTES" title="Bring back more than photos."/><Gallery/></section></main><Footer onBook={() => onBook()}/></>; }
+
+function DetailPage({ experience, onBook }: { experience: Experience; onBook: (r: Reservation) => void }) { return <><section className="detail-hero"><img src={experience.hero} alt={experience.title}/><div className="hero-shade"/><div className="detail-title"><p className="kicker">{experience.eyebrow}</p><h1>{experience.title}</h1><p>{experience.description}</p></div></section><main><section className="detail-intro"><div><p className="kicker">THE EXPERIENCE</p><h2>{experience.shortTitle}<br/><em>your way.</em></h2></div><p>{experience.longDescription}</p></section><section className="facts"><div><span>DURATION</span><strong>{experience.duration}</strong></div><div><span>LOCATION</span><strong>{experience.location}</strong></div><div><span>GROUP SIZE</span><strong>{experience.group}</strong></div></section><Offers onBook={onBook}/><section className="detail-gallery"><SectionIntro eyebrow="A FEW FRAMES" title="Remember the route."/><Gallery experience={experience}/></section><section className="related"><SectionIntro eyebrow="KEEP EXPLORING" title="Another way out."/><div className="related-grid">{EXPERIENCES.filter((item) => item.slug !== experience.slug).slice(0, 3).map((item) => <ExperienceCard key={item.slug} experience={item}/>)}</div></section></main><Footer onBook={() => experience.offers[0] && onBook({ experience, offer: experience.offers[0] })}/></>; }
+
+function Directory({ onBook }: { onBook: (r: Reservation) => void }) { return <><div className="page-banner"><p className="kicker">THE MENU</p><h1>Choose your<br/><em>kind of day.</em></h1></div><main><Offers onBook={onBook}/></main><Footer onBook={() => onBook({ experience: EXPERIENCES[0], offer: EXPERIENCES[0].offers[0] })}/></>; }
+function DetailsPage({ onBook }: { onBook: () => void }) { return <><div className="page-banner details-banner"><p className="kicker">GOOD TO KNOW</p><h1>The practical<br/><em>details.</em></h1></div><main><section className="details-content"><div><p className="kicker">ARRIVE READY</p><h2>Simple on purpose.</h2></div><div className="details-copy"><p>We arrange pick-up from Marrakech on request. Wear closed shoes, bring sun protection, and leave room for a tea break. Every experience is guided by a local professional and shaped around the day&apos;s conditions.</p><div className="detail-list"><p><Check/> Pickup and transport available</p><p><Check/> Small groups, local guides</p><p><Check/> Tea and photo pauses included in selected offers</p><p><Check/> Clear WhatsApp booking, no payment required online</p></div><button className="button button-dark" onClick={onBook}>ASK A QUESTION <MessageCircle size={16}/></button></div></section><section className="home-gallery"><SectionIntro eyebrow="THE LANDSCAPE" title="See where it leads."/><Gallery/></section></main><Footer onBook={onBook}/></>; }
+function Contact({ onBook }: { onBook: () => void }) { return <><div className="page-banner contact-banner"><p className="kicker">COME SAY HELLO</p><h1>Your next story<br/><em>starts here.</em></h1></div><main><section className="contact-grid"><div><p className="kicker">CONTACT ULTRA QUAD</p><h2>Let&apos;s talk<br/><em>desert.</em></h2></div><div className="contact-details"><a href={PHONE_CALL_URL}><Phone/> {PHONE_NUMBER}</a><a href={`mailto:${EMAIL_ADDRESS}`}><Mail/> {EMAIL_ADDRESS}</a><p><CalendarDays/> Open every day by reservation</p><button className="button button-dark" onClick={onBook}>BOOK ON WHATSAPP <MessageCircle size={16}/></button></div></section></main><Footer onBook={onBook}/></>; }
+
+export default function App() { const [route, setRoute] = useState<Route>(parseRoute); const [reservation, setReservation] = useState<Reservation | null>(null); useEffect(() => { const update = () => setRoute(parseRoute()); window.addEventListener('popstate', update); return () => window.removeEventListener('popstate', update); }, []); const current = useMemo(() => getExperience(route.slug), [route.slug]); const book = (value?: Reservation) => setReservation(value || { experience: EXPERIENCES[0], offer: EXPERIENCES[0].offers[0] }); return <div className="app"><Header onBook={() => book()}/>{route.page === 'home' && <Home onBook={book}/>} {route.page === 'experience' && current && <DetailPage experience={current} onBook={book}/>} {route.page === 'experiences' && <Directory onBook={book}/>} {route.page === 'offers' && <Directory onBook={book}/>} {route.page === 'details' && <DetailsPage onBook={() => book()}/>} {route.page === 'contact' && <Contact onBook={() => book()}/>} {!['home', 'experience', 'experiences', 'offers', 'details', 'contact'].includes(route.page) && <Home onBook={book}/>}<a className="floating-wa" href={SOCIAL_LINKS.whatsapp} aria-label="Chat on WhatsApp"><MessageCircle/></a><ReservationModal reservation={reservation} close={() => setReservation(null)}/></div>; }

@@ -1,4 +1,4 @@
-import { PackageOffer, ActivityDetail, HeroSlide } from './types';
+import { Experience, ExperienceSlug, HeroSlide, PackageOffer } from './types';
 
 export const PHONE_NUMBER = '+212 687 502 126';
 export const PHONE_NUMBER_ALT = '+212 710 592 922';
@@ -6,156 +6,25 @@ export const PHONE_CALL_URL = 'tel:+212687502126';
 export const WHATSAPP_RAW_NUMBER = '212687502126';
 export const EMAIL_ADDRESS = 'ultraquadmarrakech@gmail.com';
 export const LOCATION_TEXT = 'Agafay / Marrakech, Morocco';
+export const SOCIAL_LINKS = { facebook: 'https://www.facebook.com/profile.php?id=61560068225815', instagram: 'https://www.instagram.com/ultra_quad_marrakech09', tiktok: 'https://www.tiktok.com/@ayoub_ultra', whatsapp: 'https://wa.me/212687502126', phone: PHONE_CALL_URL };
 
-export const SOCIAL_LINKS = {
-  facebook: 'https://www.facebook.com/profile.php?id=61560068225815',
-  instagram: 'https://www.instagram.com/ultra_quad_marrakech09?igsh=bjFzZTBwOXI1cjFo',
-  tiktok: 'https://www.tiktok.com/@ayoub_ultra?_r=1&_t=ZS-98tOS3tYq52',
-  whatsapp: 'https://wa.me/212687502126',
-  phone: 'tel:+212687502126',
-};
+const baseImages = ['/images/gallery-1.jpg', '/images/gallery-2.jpg', '/images/gallery-3.png', '/images/gallery-4.png'];
 
-export const HERO_SLIDES: HeroSlide[] = [
-  {
-    id: 'quad',
-    label: 'Quad',
-    buttonText: 'Discover Quad',
-    image: '/images/hero-quad.png',
-    targetSection: 'quad-section',
-  },
-  {
-    id: 'buggy',
-    label: 'Buggy',
-    buttonText: 'Discover buggy',
-    image: '/images/hero-buggy.png',
-    targetSection: 'buggy-section',
-  },
-  {
-    id: 'camel',
-    label: 'Camel',
-    buttonText: 'Discover camel',
-    image: '/images/hero-camel.png',
-    targetSection: 'camel-section',
-  },
-  {
-    id: 'balloon',
-    label: 'Hot Air Ballon',
-    buttonText: 'Discover hot air ballon',
-    image: '/images/hero-balloon.png',
-    targetSection: 'balloon-section',
-  },
+export const EXPERIENCES: Experience[] = [
+  { slug: 'quad', eyebrow: '01 / Palmeraie', title: 'Dust, palms, adrenaline.', shortTitle: 'Quad safari', description: 'Leave the city behind. Read the tracks, cross the palms, and let Marrakech open up beneath your wheels.', longDescription: 'A private-feeling off-road escape through the Palmeraie and the ochre edge of Marrakech. Our guides keep the pace generous, the routes cinematic, and the pauses worth remembering.', hero: '/images/hero-quad.png', gallery: ['/images/hero-quad.png', ...baseImages], duration: '2 hours', location: 'Palmeraie, Marrakech', group: '1–12 guests', color: 'saffron', offers: [{ id: 'quad-1', title: 'Quad ride + tea + photo stop', price: 20, unit: 'per person', image: '/images/quad-offer-1.png', includes: ['Guided quad ride', 'Moroccan tea pause', 'Photo stops'] }, { id: 'quad-2', title: 'Quad + camel combination', price: 25, unit: 'per person', image: '/images/quad-offer-2.png', includes: ['Guided quad ride', 'Camel ride', 'Tea and photo stops'] }] },
+  { slug: 'buggy', eyebrow: '02 / Agafay', title: 'Big engines. Open horizon.', shortTitle: 'Buggy escape', description: 'Take the long way across Agafay in a 800cc buggy built for the loose track and the loud laugh.', longDescription: 'The stone desert is a study in scale. Our buggy routes move from quiet plateaus to fast, open sections with a tea stop built into the rhythm.', hero: '/images/hero-buggy.png', gallery: ['/images/hero-buggy.png', '/images/buggy-offer-1.png', '/images/buggy-offer-2.png', ...baseImages.slice(1)], duration: '2 hours', location: 'Agafay Desert', group: '1–8 guests', color: 'clay', offers: [{ id: 'buggy-1', title: '800cc buggy + tea + photos', price: 80, unit: 'per buggy', image: '/images/buggy-offer-1.png', includes: ['800cc buggy', 'Guided desert route', 'Tea and photo stops'] }, { id: 'buggy-2', title: 'Buggy + camel combination', price: 80, unit: 'per buggy', image: '/images/buggy-offer-2.png', includes: ['Buggy adventure', 'Camel ride', 'Tea and photo stops'] }] },
+  { slug: 'camel', eyebrow: '03 / Palmeraie', title: 'A slower kind of wild.', shortTitle: 'Camel ride', description: 'Trade the engine for the rhythm of the dromedary and discover the Palmeraie at its most timeless.', longDescription: 'Palm shadows, warm light, and an unhurried route. This is Marrakech from a higher, quieter saddle—with a guide who knows where the light lands.', hero: '/images/hero-camel.png', gallery: ['/images/hero-camel.png', '/images/camel-offer.png', ...baseImages], duration: '1 hour', location: 'Palmeraie, Marrakech', group: '1–20 guests', color: 'palm', offers: [{ id: 'camel-1', title: 'Dromedary ride', price: 80, unit: 'per group', image: '/images/camel-offer.png', includes: ['Traditional dromedary ride', 'Local guide', 'Photo stops'] }] },
+  { slug: 'balloon', eyebrow: '04 / High above', title: 'See the red city rise.', shortTitle: 'Hot air balloon', description: 'At first light, float over the Atlas foothills with breakfast waiting on the ground.', longDescription: 'The morning starts before the city does. Watch the landscape turn gold from above, then land into a generous Moroccan breakfast and optional desert add-ons.', hero: '/images/hero-balloon.png', gallery: ['/images/hero-balloon.png', '/images/balloon-offer.png', ...baseImages.slice(2)], duration: 'Half day', location: 'Marrakech outskirts', group: '1–16 guests', color: 'sky', offers: [{ id: 'balloon-1', title: 'Balloon + breakfast + desert combo', price: 150, unit: 'per person', image: '/images/balloon-offer.png', includes: ['Hot air balloon flight', 'Breakfast', 'Transport', '1h quad + 1h camel'] }] },
+  { slug: 'motocross', eyebrow: '05 / Coming soon', title: 'Find your line.', shortTitle: 'Motocross', description: 'A future route for riders who want technical terrain, proper pace, and a little more dust.', longDescription: 'Motocross experiences are being shaped now. Tell us what you ride and we will help you plan the right day when the track opens.', hero: '/images/feature-buggy.jpg', gallery: ['/images/feature-buggy.jpg', ...baseImages], duration: 'Coming soon', location: 'Marrakech region', group: 'Small groups', color: 'clay', offers: [] },
+  { slug: 'paragliding', eyebrow: '06 / Coming soon', title: 'The air is waiting.', shortTitle: 'Paragliding', description: 'A high-altitude idea for wide-open days, clear weather, and a view that refuses to stay still.', longDescription: 'Paragliding details are coming soon. Contact us to register your interest for the first available flights around Marrakech.', hero: '/images/feature-balloon.jpg', gallery: ['/images/feature-balloon.jpg', ...baseImages], duration: 'Coming soon', location: 'Marrakech region', group: 'Small groups', color: 'sky', offers: [] },
 ];
 
-export const QUAD_OFFERS: PackageOffer[] = [
-  {
-    id: 'quad-1',
-    category: 'quad',
-    title: 'BALADE QUAD + PAUSE THE + PAUSE PHOTOS',
-    price: '20€',
-    priceNum: 20,
-    image: '/images/quad-offer-1.png',
-    whatsappMessage: 'Bonjour, je souhaite réserver la BALADE QUAD + PAUSE THÉ + PAUSE PHOTOS à 20€.',
-  },
-  {
-    id: 'quad-2',
-    category: 'quad',
-    title: 'BALADE QUAD + PAUSE PHOTOS + PAUSE THÉ + BALADE DROMADAIRE',
-    price: '25€',
-    priceNum: 25,
-    image: '/images/quad-offer-2.png',
-    whatsappMessage: 'Bonjour, je souhaite réserver le pack BALADE QUAD + BALADE DROMADAIRE + PAUSE THÉ à 25€.',
-  },
-];
-
-export const BUGGY_OFFERS: PackageOffer[] = [
-  {
-    id: 'buggy-1',
-    category: 'buggy',
-    title: 'BALADE BUGGY 800CC + PAUSE THÉ + PAUSE PHOTOS',
-    price: '80€',
-    priceNum: 80,
-    image: '/images/buggy-offer-1.png',
-    whatsappMessage: 'Bonjour, je souhaite réserver la BALADE BUGGY 800CC + PAUSE THÉ + PAUSE PHOTOS à 80€.',
-  },
-  {
-    id: 'buggy-2',
-    category: 'buggy',
-    title: 'BALAD BUGGY BALAD DROMADAIRE 🐪 PAUSE PHOTOS ET PAUSE THÉ',
-    price: '80€',
-    priceNum: 80,
-    image: '/images/buggy-offer-2.png',
-    whatsappMessage: 'Bonjour, je souhaite réserver le pack BALADE BUGGY + BALADE DROMADAIRE + PAUSE THÉ à 80€.',
-  },
-];
-
-export const CAMEL_OFFERS: PackageOffer[] = [
-  {
-    id: 'camel-1',
-    category: 'camel',
-    title: 'BALADE DROMADAIRE 🐪',
-    price: '80€',
-    priceNum: 80,
-    image: '/images/camel-offer.png',
-    whatsappMessage: 'Bonjour, je souhaite réserver la BALADE DROMADAIRE à Marrakech.',
-  },
-];
-
-export const BALLOON_OFFERS: PackageOffer[] = [
-  {
-    id: 'balloon-1',
-    category: 'balloon',
-    title: 'BALON + PETIT DÉJEUNER + TRANSPORT + 1H QUAD + 1H DROMADAIRE 🐪',
-    price: '150€',
-    priceNum: 150,
-    image: '/images/balloon-offer.png',
-    whatsappMessage: 'Bonjour, je souhaite réserver le pack VIP MONTGOLFIÈRE + PETIT DÉJEUNER + 1H QUAD + 1H DROMADAIRE à 150€.',
-  },
-];
-
-export const ALL_OFFERS = [
-  ...QUAD_OFFERS,
-  ...BUGGY_OFFERS,
-  ...CAMEL_OFFERS,
-  ...BALLOON_OFFERS,
-];
-
-export const QUAD_DETAIL: ActivityDetail = {
-  id: 'quad-detail',
-  title: 'Quad',
-  englishTitle: 'Quad: The Off-Road Adventure Vehicle',
-  frenchDescription: "Le Quad est un véhicule tout-terrain à quatre roues conçu pour rouler sur des surfaces difficiles comme les sentiers, les dunes ou les terrains rocailleux. Il offre une grande maniabilité et est utilisé aussi bien pour les loisirs que pour les activités professionnelles, telles que l'exploration et les sports extrêmes.",
-  featureImage: '/images/feature-quad.jpg',
-  badgeOverlayText: 'Quad',
-};
-
-export const BUGGY_DETAIL: ActivityDetail = {
-  id: 'buggy-detail',
-  title: 'buggy',
-  featureImage: '/images/feature-buggy.jpg',
-  badgeOverlayText: 'buggy',
-};
-
-export const CAMEL_DETAIL: ActivityDetail = {
-  id: 'camel-detail',
-  title: 'Camel',
-  englishTitle: 'Camel Ride: Experience the Charm of Desert Travel in the Palmeraie',
-  englishDescription: "A camel ride in the Palmeraie offers a unique opportunity to explore lush palm groves and desert landscapes at a relaxed pace, providing a traditional and scenic way to experience the region’s natural beauty.",
-  featureImage: '/images/feature-camel.jpg',
-  badgeOverlayText: 'Camel',
-};
-
-export const BALLOON_DETAIL: ActivityDetail = {
-  id: 'balloon-detail',
-  title: 'Air ballon',
-  featureImage: '/images/feature-balloon.jpg',
-  badgeOverlayText: 'Air ballon',
-};
-
-export const GALLERY_IMAGES = [
-  { id: 'g1', src: '/images/gallery-1.jpg', title: 'Quad in Palmeraie' },
-  { id: 'g2', src: '/images/gallery-2.jpg', title: 'Sunset Desert Track' },
-  { id: 'g3', src: '/images/gallery-3.png', title: 'Palmeraie Adventure' },
-  { id: 'g4', src: '/images/gallery-4.png', title: 'Agafay Desert Excursion' },
-];
-
-export const PALMERAIE_TEXT = 'Explore the beauty of the Palmeraie with ultra Quad , offering thrilling quad rides through scenic desert landscapes and palm groves for an unforgettable adventure in Marrakech.';
+export const getExperience = (slug?: string) => EXPERIENCES.find((experience) => experience.slug === slug);
+export const ALL_OFFERS: PackageOffer[] = EXPERIENCES.flatMap((experience) => experience.offers.map((offer) => ({ ...offer, category: experience.slug, priceNum: offer.price, priceLabel: `${offer.price}€`, whatsappMessage: `Bonjour, je souhaite réserver ${offer.title} à ${offer.price}€.` })));
+export const QUAD_OFFERS = ALL_OFFERS.filter((offer) => offer.category === 'quad');
+export const BUGGY_OFFERS = ALL_OFFERS.filter((offer) => offer.category === 'buggy');
+export const CAMEL_OFFERS = ALL_OFFERS.filter((offer) => offer.category === 'camel');
+export const BALLOON_OFFERS = ALL_OFFERS.filter((offer) => offer.category === 'balloon');
+export const HERO_SLIDES: HeroSlide[] = EXPERIENCES.slice(0, 4).map((experience) => ({ id: experience.slug, label: experience.shortTitle, buttonText: `Discover ${experience.shortTitle}`, image: experience.hero, targetSection: experience.slug }));
+export const GALLERY_IMAGES = baseImages.map((src, index) => ({ id: `g${index + 1}`, src, title: ['Quad in Palmeraie', 'Sunset desert track', 'Palmeraie adventure', 'Agafay excursion'][index] }));
+export const PALMERAIE_TEXT = 'Explore the Palmeraie with Ultra Quad: thrilling rides through palm groves, ochre trails, and the quiet edge of Marrakech.';
