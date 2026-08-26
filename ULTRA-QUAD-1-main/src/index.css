@@ -1,47 +1,218 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/* ==========================================================================
+   ULTRA QUAD MARRAKECH — Design tokens
+   Direction: "Expedition dossier" — warm desert stone, Marrakech clay red,
+   zellige teal. Sharp edges, wide-set display type, cinematic imagery.
+   ========================================================================== */
+
+@theme inline {
+  /* Type */
+  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo', 'Inter Tight', ui-sans-serif, sans-serif;
+  --font-serif: 'Archivo', serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+
+  /* Core surfaces — warm desert stone, not neutral black */
+  --color-background: #1b1712;
+  --color-foreground: #ece5d8;
+
+  --color-card: #241f18;
+  --color-card-foreground: #ece5d8;
+
+  --color-popover: #241f18;
+  --color-popover-foreground: #ece5d8;
+
+  --color-muted: #2c261e;
+  --color-muted-foreground: #a1937d;
+
+  --color-border: #3a3226;
+  --color-input: #3a3226;
+  --color-ring: #c4451f;
+
+  /* Brand — Marrakech clay */
+  --color-primary: #c4451f;
+  --color-primary-foreground: #fdf7ee;
+
+  /* Accent — zellige teal */
+  --color-accent: #2f7d73;
+  --color-accent-foreground: #f2fbf9;
+
+  --color-secondary: #2c261e;
+  --color-secondary-foreground: #ece5d8;
+
+  --color-destructive: #b3341a;
+  --color-destructive-foreground: #fdf7ee;
+
+  /* Sand tint used for light inversions */
+  --color-sand: #efe7d8;
+  --color-sand-foreground: #1b1712;
+
+  --radius: 0.125rem;
+}
 
 @layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    font-family: 'Plus Jakarta Sans', 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #FFFFFF;
-    color: #111111;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
     overflow-x: hidden;
   }
 
-  .font-serif {
-    font-family: 'Playfair Display', Georgia, serif;
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
   }
 
-  .font-sans {
-    font-family: 'Plus Jakarta Sans', 'Open Sans', sans-serif;
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  /* Arabic gets a slightly taller rhythm */
+  [dir='rtl'] body {
+    line-height: 1.85;
   }
 }
 
-/* Artistic Flair theme tokens */
-.bg-studio-white {
-  background-color: #FFFFFF;
+@layer utilities {
+  /* --- Display type: wide-set Archivo, the brand's signature voice --- */
+  .type-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 125%;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+  }
+
+  .type-display-tight {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 112%;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+
+  /* --- Eyebrow / meta label --- */
+  .type-label {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-stretch: 100%;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+  }
+
+  .type-index {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 75%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  [dir='rtl'] .type-label {
+    letter-spacing: 0;
+  }
+
+  [dir='rtl'] .type-display,
+  [dir='rtl'] .type-display-tight {
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  /* --- Film grain overlay for photographic blocks --- */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-.bg-studio-light {
-  background-color: #F7F7F7;
+/* --- Motion: one entrance language, used sparingly --- */
+@keyframes uq-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.bg-studio-dark {
-  background-color: #111111;
+@keyframes uq-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-.text-studio-black {
-  color: #111111;
+@keyframes uq-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
 }
 
-.text-studio-muted {
-  color: #666666;
+.reveal {
+  opacity: 0;
 }
 
-.border-studio-fine {
-  border-color: #E5E7EB;
+.reveal.is-in {
+  animation: uq-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.border-studio-dark {
-  border-color: #111111;
+.animate-fade {
+  animation: uq-fade 0.6s ease forwards;
+}
+
+.animate-scale-in {
+  animation: uq-scale-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+  }
 }
